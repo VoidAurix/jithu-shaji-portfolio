@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jithu Shaji — AI Systems &amp; Automation</title>
+<meta name="claude:search" content="A dark, futuristic personal portfolio for an AI and data science student, with frosted-glass panels, a glowing animated HUD core and a moving neural-network background. Visitors filter projects, open detailed case studies, read experience and skills, and get contact details. Resembles a sci-fi assistant interface or a developer landing page.">
+<meta name="description" content="Jithu Shaji, AI & Data Science student in Paris, builds LLM pipelines, recommender systems and automation that ship. Open to AI/Data internships and alternance in 2027.">
+<meta property="og:title" content="Jithu Shaji — AI Systems & Automation">
+<meta property="og:description" content="LLM pipelines, recommenders and automation that ship. Paris · open to 2027 internships and alternance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident sci-fi console — the work is the hero, the interface stays quiet
+   IDEA: an AI assistant's HUD that reports on real systems Jithu shipped
+   PICTURE: the glowing core with live readouts of real results, over a neural net
+   COLOUR/TYPE: near-black ground, cyan signal, amber for "manual"; Space Grotesk + JetBrains Mono
+   LAYOUT: hero split, proof strip, filterable project index → case-study dialogs, timeline, contact */
+:root{color-scheme:dark;--bg:#04070b;--ink:#e8f3f7;--mute:#93abb5;--dim:#5f7a86;--cyan:#53e8ff;--cyan-d:rgba(83,232,255,.13);--amber:#ffb547;--edge:rgba(160,230,245,.16);--edge2:rgba(160,230,245,.34);--r:18px;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+#net{position:fixed;inset:0;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(1200px 700px at 78% 18%,rgba(83,232,255,.10),transparent 60%),radial-gradient(900px 600px at 8% 90%,rgba(255,181,71,.06),transparent 60%)}
+main,header,footer{position:relative;z-index:2}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.glass{background:radial-gradient(420px circle at var(--mx,-200px) var(--my,-200px),rgba(83,232,255,.10),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.02) 38%,rgba(255,255,255,.012));border:1px solid var(--edge);border-radius:var(--r);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.03),0 30px 80px -40px rgba(0,0,0,.85)}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.aura{position:relative;isolation:isolate}
+.aura::before,.aura::after{content:"";position:absolute;border-radius:inherit;background:conic-gradient(from var(--a),#53e8ff,#3dffa2,#ffb547,#53e8ff 70%,#53e8ff);animation:aura 7s linear infinite;pointer-events:none}
+.aura::before{inset:-1px;padding:1px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.85}
+.aura::after{inset:-10px;filter:blur(26px);opacity:.22;z-index:-1}
+@keyframes aura{to{--a:360deg}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border-radius:12px;font:600 15px "Space Grotesk",sans-serif;cursor:pointer;border:0;transition:transform .16s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--cyan);color:#03141a;box-shadow:0 0 0 1px rgba(83,232,255,.5),0 10px 40px -10px rgba(83,232,255,.6)}
+.btn.pri:hover{box-shadow:0 0 0 1px var(--cyan),0 14px 50px -8px rgba(83,232,255,.85)}
+.btn.ghost{background:transparent;border:1px solid var(--edge2);color:var(--ink)}
+.btn.ghost:hover{background:var(--cyan-d)}
+section{padding:100px 0}
+.kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+h2{font-size:clamp(30px,4.2vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:600;max-width:820px;text-wrap:balance}
+.sub{color:var(--mute);margin-top:16px;max-width:620px;font-size:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<style>
+header{position:sticky;top:14px;z-index:10}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 20px;margin-top:14px;transition:background-color .35s var(--ease),box-shadow .35s var(--ease)}
+header.scrolled nav{background-color:rgba(6,12,18,.66);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 50px -20px rgba(0,0,0,.9)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em;flex:none}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+nav ul{display:flex;gap:2px;list-style:none;overflow-x:auto;scrollbar-width:none}
+nav ul a{display:block;padding:10px 13px;border-radius:10px;color:var(--mute);font-size:14px;white-space:nowrap;transition:color .2s var(--ease),background .2s var(--ease)}
+nav ul a:hover{color:var(--ink);background:var(--cyan-d)}
+.nav-cta{min-height:40px;padding:0 16px;font-size:14px;flex:none}
+@media (max-width:760px){nav{flex-wrap:wrap}nav ul{order:3;width:100%}.nav-cta{margin-left:auto}}
+</style>
+<header class="wrap">
+  <nav class="glass" aria-label="Main">
+    <a href="#top" class="logo"><i></i>JITHU<span style="color:var(--dim)">.SHAJI</span></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a href="#contact" class="btn pri nav-cta">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<style>
+.hero{min-height:calc(100vh - 90px);display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:56px 0 40px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;font-size:12.5px;color:var(--mute);margin-bottom:26px}
+.status b{color:var(--amber);font-weight:500}
+.status i{width:7px;height:7px;border-radius:50%;background:#3dffa2;box-shadow:0 0 10px #3dffa2;flex:none}
+h1{font-size:clamp(42px,6.4vw,80px);line-height:.98;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 40px rgba(83,232,255,.35)}
+.lede{margin:26px 0 34px;font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:570px}
+.lede strong{color:var(--ink);font-weight:500}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.loc{margin-top:34px;display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.loc span::before{content:"◆ ";color:var(--cyan)}
+.core{position:relative;aspect-ratio:1;width:100%;max-width:450px;justify-self:center}
+.core svg{width:100%;height:100%;overflow:visible}
+.ring{transform-origin:50% 50%;transform-box:view-box}
+.r1{animation:spin 26s linear infinite}.r2{animation:spin 18s linear infinite reverse}.r3{animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.readout{position:absolute;padding:10px 12px;font-size:11px;line-height:1.55;color:var(--mute);border-radius:12px}
+.readout b{color:var(--cyan);font-weight:500}
+.ro1{top:5%;right:-4%}.ro2{bottom:9%;left:-6%}
+.boot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-size:11px;letter-spacing:.24em;color:var(--cyan)}
+.boot big{display:block;font:600 34px/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:var(--ink);margin-bottom:8px}
+.boot #task{display:block;margin-top:6px;font-size:10px;letter-spacing:.16em;color:var(--mute);transition:opacity .35s var(--ease),filter .35s var(--ease)}
+.boot #task.out{opacity:0;filter:blur(4px)}
+.halo{position:absolute;inset:23%;border-radius:50%}
+.in{opacity:0;transform:translateY(14px);animation:rise .9s var(--ease) forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.34s}.d4{animation-delay:.46s}.d5{animation-delay:.6s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.in{opacity:1;transform:none}}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:36px;min-height:0}.core{max-width:320px;order:-1}}
+@media (max-width:560px){.readout{display:none}}
+</style>
+  <div class="wrap hero">
+    <div>
+      <div class="status glass mono in d1"><i></i>ONLINE · <b>open to AI/Data internship (Mar 2027) &amp; alternance 2027</b></div>
+      <h1 class="in d2">I build AI that does the <em>work</em> — and ships.</h1>
+      <p class="lede in d3">AI &amp; Data Science student at <strong>Aivancity, Paris</strong>. I turn slow, manual processes into <strong>LLM pipelines, recommenders and automation</strong> that run in production, for companies and for my own projects.</p>
+      <div class="cta in d4">
+        <a href="#work" class="btn pri">See the work →</a>
+        <a href="#contact" class="btn ghost">Get in touch</a>
+      </div>
+      <div class="loc mono in d5"><span>Based in Paris</span><span>English C2</span><span>French — learning</span></div>
+    </div>
+    <div class="core in d3" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#53e8ff" stop-opacity=".55"/><stop offset=".45" stop-color="#53e8ff" stop-opacity=".08"/><stop offset="1" stop-color="#53e8ff" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="200" cy="200" r="150" fill="url(#g)"/>
+        <g class="ring r3" fill="none" stroke="#53e8ff" stroke-opacity=".18"><circle cx="200" cy="200" r="190" stroke-dasharray="2 6"/></g>
+        <g class="ring r1" fill="none" stroke="#53e8ff"><circle cx="200" cy="200" r="160" stroke-opacity=".35" stroke-dasharray="60 14 8 14"/><circle cx="200" cy="40" r="4" fill="#53e8ff" stroke="none"/></g>
+        <g class="ring r2" fill="none"><circle cx="200" cy="200" r="122" stroke="#ffb547" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="120 260"/><circle cx="200" cy="200" r="122" stroke="#53e8ff" stroke-opacity=".25" stroke-dasharray="4 10"/></g>
+        <g class="ring r1" fill="none" stroke="#53e8ff" stroke-opacity=".5"><circle cx="200" cy="200" r="88" stroke-width="2" stroke-dasharray="180 60 20 60"/></g>
+        <circle cx="200" cy="200" r="58" fill="rgba(4,10,16,.7)" stroke="#53e8ff" stroke-opacity=".6"/>
+      </svg>
+      <div class="halo aura"></div>
+      <div class="boot mono"><big id="clock">--:--</big>PARIS · CORE<span id="task">VALIDATING PLACEHOLDERS</span></div>
+      <div class="readout ro1 glass mono">REVIEW CYCLES <b>−60%</b><br>LANGUAGES <b>5</b></div>
+      <div class="readout ro2 glass mono">STACK <b>LLM · ML · MCP</b><br>STATUS <b>SHIPPING</b></div>
+    </div>
+  </div>
+
+<style>
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--edge);border-radius:var(--r);overflow:hidden;border:1px solid var(--edge)}
+.proof div{background:rgba(6,12,18,.82);padding:24px}
+.proof b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:600;letter-spacing:-.03em;color:var(--cyan);line-height:1.1}
+.proof span{font-size:14px;color:var(--mute)}
+@media (max-width:760px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+  <div class="wrap" aria-label="Results at a glance">
+    <div class="proof">
+      <div><b data-n="60" data-p="−" data-s="%">−60%</b><span>manual review cycles on a production translation pipeline</span></div>
+      <div><b data-n="35" data-p="+" data-s="%">+35%</b><span>recommendation relevance on 10,000 data points</span></div>
+      <div><b data-n="28" data-p="+" data-s="%">+28%</b><span>accuracy over baseline on a cold-start recommender</span></div>
+      <div><b data-n="6" data-p="" data-s="">6</b><span>AI and data systems built: 2 internships, 1 hackathon, 3 projects</span></div>
+    </div>
+  </div>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:36px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);background:transparent;color:var(--mute);font:500 14px "Space Grotesk",sans-serif;cursor:pointer;transition:all .2s var(--ease)}
+.chip:hover{color:var(--ink);border-color:var(--edge2)}
+.chip[aria-pressed=true]{background:var(--cyan-d);color:var(--cyan);border-color:rgba(83,232,255,.5)}
+.work{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.proj{display:grid;grid-template-columns:80px 1.2fr 1.3fr auto;gap:24px;align-items:center;padding:24px 26px;width:100%;text-align:left;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .3s var(--ease),background .3s var(--ease)}
+.proj:hover{border-color:var(--edge2);background:linear-gradient(160deg,rgba(83,232,255,.07),rgba(255,255,255,.015))}
+.proj .yr{font-size:12px;color:var(--dim)}
+.proj h3{font-size:23px;letter-spacing:-.015em;font-weight:600;line-height:1.2}
+.proj .role{font-size:12.5px;color:var(--cyan);margin-top:4px}
+.proj p{color:var(--mute);font-size:15px}
+.proj p b{color:var(--ink);font-weight:500}
+.go{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--edge);transition:transform .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease)}
+.proj:hover .go{transform:rotate(-45deg);border-color:var(--cyan);background:var(--cyan-d)}
+.proj[hidden]{display:none}
+@media (max-width:900px){.proj{grid-template-columns:1fr;gap:8px}.go{display:none}}
+</style>
+  <section id="work" class="wrap">
+    <div class="kicker mono">Selected work</div>
+    <h2>Real problems. Systems that run.</h2>
+    <p class="sub">Open any project for the full case study: the problem, what I built, the result and the stack.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="llm" aria-pressed="false">LLMs &amp; automation</button>
+      <button class="chip" data-f="ml" aria-pressed="false">ML &amp; recommenders</button>
+      <button class="chip" data-f="full" aria-pressed="false">Full-stack apps</button>
+    </div>
+    <div class="work" id="list"></div>
+  </section>
+
+<style>
+dialog{margin:auto;width:min(760px,94vw);max-height:90vh;padding:0;color:var(--ink);background:#08121a;border:1px solid var(--edge2);border-radius:22px;box-shadow:0 40px 120px -20px rgba(0,0,0,.9)}
+dialog::backdrop{background:rgba(2,5,8,.72);backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .22s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.cs{padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:22px}
+.cs-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.cs h3{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:600;margin-top:8px;text-wrap:balance}
+.cs .meta{font-size:12.5px;color:var(--cyan)}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge2);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.x:hover{background:var(--cyan-d)}
+.cs h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:500;margin-bottom:6px}
+.cs p{color:#c6d7de}
+.cs .res{padding:18px 20px;border-radius:14px;background:var(--cyan-d);border:1px solid rgba(83,232,255,.3)}
+.cs .res p{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;padding:5px 10px;border-radius:8px;border:1px solid var(--edge);color:var(--mute)}
+.cs .note{font-size:13px;color:var(--dim)}
+</style>
+  <dialog id="cs" aria-labelledby="cs-title"><div class="cs" id="cs-body"></div></dialog>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.card{padding:28px;position:relative;overflow:hidden;transition:border-color .3s var(--ease),transform .3s var(--ease)}
+.card:hover{border-color:var(--edge2);transform:translateY(-3px)}
+.card h3{font-size:22px;letter-spacing:-.015em;margin:0 0 10px;font-weight:600}
+.card p{color:var(--mute);font-size:15.5px}
+.card .from{margin-top:16px;font-size:12.5px;color:var(--dim)}
+.card .from b{color:var(--cyan);font-weight:500}
+.wide{grid-column:span 3;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+.flow span{padding:10px 14px;border-radius:10px;border:1px solid var(--edge)}
+.flow .a{color:var(--amber);border-color:rgba(255,181,71,.35)}
+.flow .c{color:var(--cyan);border-color:rgba(83,232,255,.4);background:var(--cyan-d)}
+.flow em{color:var(--dim);font-style:normal}
+@media (max-width:900px){.svc{grid-template-columns:1fr}.wide{grid-column:span 1;grid-template-columns:1fr}}
+</style>
+  <section id="build" class="wrap">
+    <div class="kicker mono">What I build</div>
+    <h2>From a manual process to a system that runs on its own.</h2>
+    <div class="svc">
+      <article class="card glass">
+        <h3>LLM pipelines &amp; agents</h3>
+        <p>Multilingual and multi-step LLM workflows with validation, retries and model cross-checks, connected to real tools through MCP.</p>
+        <p class="from mono">Proven at <b>Omniscol · CareerForge · Cloudy</b></p>
+      </article>
+      <article class="card glass">
+        <h3>Recommenders &amp; ML</h3>
+        <p>Collaborative filtering, classification and cold-start strategies, from feature engineering to evaluation against a baseline.</p>
+        <p class="from mono">Proven at <b>Egirine · AsterFox</b></p>
+      </article>
+      <article class="card glass">
+        <h3>Data apps &amp; dashboards</h3>
+        <p>Streamlit tools and full-stack web apps that put a model in front of the people who need it.</p>
+        <p class="from mono">Proven at <b>Wellpack · Egirine</b></p>
+      </article>
+      <article class="card glass wide">
+        <div>
+          <h3>How I work</h3>
+          <p>Map the manual steps, find where errors creep in, then automate with guardrails, so the system checks itself and a human only reviews what matters.</p>
+        </div>
+        <div class="flow mono">
+          <span class="a">Manual process</span><em>→</em><span>Map the steps</span><em>→</em><span>AI + validation</span><em>→</em><span class="c">Runs on its own</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+<style>
+.tl{margin-top:48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tl .glass{padding:26px}
+.tl h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.tl .when{font-size:12px;color:var(--cyan);margin-bottom:8px}
+.tl .what{font-size:14px;color:var(--mute);margin:2px 0 12px}
+.tl ul{padding-left:18px;color:#c6d7de;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.side{grid-column:span 2;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline}
+.side p{color:var(--mute);font-size:15px;flex:1 1 380px}
+@media (max-width:760px){.tl{grid-template-columns:1fr}.side{grid-column:span 1}}
+</style>
+  <section id="experience" class="wrap">
+    <div class="kicker mono">Experience</div>
+    <h2>Where the work happened.</h2>
+    <div class="tl">
+      <article class="glass">
+        <div class="when mono">May 2026 →</div>
+        <h3>Omniscol</h3>
+        <div class="what">AI Localization &amp; Automation, then Data Analyst</div>
+        <ul>
+          <li>Built a constrained translation pipeline on Vertex AI with MCP: 60% fewer manual review cycles.</li>
+          <li>Concept-based glossary keeping terminology consistent across 5 languages.</li>
+          <li>Validation scripts that catch placeholder, formatting and concept errors before human review.</li>
+        </ul>
+      </article>
+      <article class="glass">
+        <div class="when mono">Aug 2025</div>
+        <h3>Egirine</h3>
+        <div class="what">AI Recommendation System Intern</div>
+        <ul>
+          <li>Bicycle-route ad recommender with collaborative filtering and classification.</li>
+          <li>Geolocation and behaviour features: +35% relevance.</li>
+          <li>Streamlit platform with ranked suggestions, used by the client team.</li>
+        </ul>
+      </article>
+      <div class="glass side">
+        <h3>Alongside my studies</h3>
+        <p>Assistant manager, cashier and stock lead at Coccinelle Supermarché; inventory auditor at RGIS; reception &amp; shipping at Aprizo; service at Annai Restaurant. Rush hours, team supervision and data accuracy under pressure.</p>
+      </div>
+    </div>
+  </section>
+
+<style>
+.stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+.stack .glass{padding:22px}
+.stack h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:500;margin-bottom:12px}
+.stack p{font-size:15px;line-height:1.9}
+@media (max-width:900px){.stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.stack{grid-template-columns:1fr}}
+</style>
+  <section id="stack" class="wrap">
+    <div class="kicker mono">Toolkit</div>
+    <h2>The stack behind the systems.</h2>
+    <div class="stack">
+      <div class="glass"><h4 class="mono">LLMs &amp; agents</h4><p>Vertex AI · Gemini<br>MCP · AI agents<br>Prompt engineering<br>Local models</p></div>
+      <div class="glass"><h4 class="mono">ML</h4><p>scikit-learn<br>Recommenders<br>Classification · Regression<br>Clustering · NLP basics</p></div>
+      <div class="glass"><h4 class="mono">Data</h4><p>Python · SQL<br>pandas · NumPy<br>Matplotlib · Seaborn<br>Power BI · Excel</p></div>
+      <div class="glass"><h4 class="mono">Ship</h4><p>Streamlit · Firebase<br>REST APIs<br>Git · GitHub · Jupyter<br>Model deployment</p></div>
+    </div>
+  </section>
+
+<style>
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:48px}
+.about>.glass{padding:30px}
+.about p{color:var(--mute);font-size:17px}
+.about p+p{margin-top:14px}
+.about strong{color:var(--ink);font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--edge);border-radius:var(--r);overflow:hidden;border:1px solid var(--edge)}
+.facts div{background:rgba(6,12,18,.85);padding:20px}
+.facts small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.facts span{font-size:16px}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+</style>
+  <section id="about" class="wrap">
+    <div class="kicker mono">About</div>
+    <h2>Engineer mindset. Builder habits.</h2>
+    <div class="about">
+      <div class="glass">
+        <p>I'm <strong>Jithu Shaji</strong>, a third-year AI &amp; Data Science student in Aivancity's Grande École programme in Paris. I like problems where a model has to survive real data and real users.</p>
+        <p>I've shipped AI inside companies, won a Google badge at a hackathon, and build my own tools on the side, like <strong>Cloudy</strong>, a local-AI weather assistant on a Raspberry Pi. Retail and inventory jobs taught me to deliver under pressure.</p>
+      </div>
+      <div class="facts">
+        <div><small class="mono">Education</small><span>Aivancity · Bachelor AI &amp; Data, 2027</span></div>
+        <div><small class="mono">Open to</small><span>Internship Mar 2027 · Alternance 2027</span></div>
+        <div><small class="mono">Languages</small><span>English C2 · Malayalam, Tamil, Hindi · French A1</span></div>
+        <div><small class="mono">Certified</small><span>Google GA4 (2026) · IBM (2025) · GDG Build with AI (2026)</span></div>
+      </div>
+    </div>
+  </section>
+
+<style>
+.contact{padding:clamp(32px,6vw,64px);text-align:center}
+.contact h2{margin:0 auto}
+.contact .sub{margin:18px auto 30px}
+.contact .cta{justify-content:center}
+.addr{margin-top:18px;color:var(--mute);font-size:14px;display:flex;gap:10px 20px;justify-content:center;flex-wrap:wrap}
+#copied{color:var(--cyan);min-height:1.5em;font-size:13px;margin-top:8px}
+footer{padding:40px 0 50px;color:var(--dim);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+  <section id="contact" class="wrap">
+    <div class="contact glass aura">
+      <div class="kicker mono">Contact</div>
+      <h2>Hiring for AI or data in Paris? Let's talk.</h2>
+      <p class="sub">Internship from March 2027, alternance in 2027,, or a process you want automated.</p>
+      <div class="cta">
+        <a href="mailto:jithushaji3377@gmail.com?subject=Opportunity%20for%20Jithu" class="btn pri">Email me →</a>
+        <button class="btn ghost" id="copy" type="button">Copy email</button>
+        <a href="https://www.linkedin.com/in/linkdn-jithu-shaji" class="btn ghost">LinkedIn ↗</a>
+      </div>
+      <div class="addr mono"><span>jithushaji3377@gmail.com</span><span>Paris, France</span></div>
+      <div id="copied" class="mono" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap mono">
+  <span>© <span id="yr">2026</span> Jithu Shaji</span>
+  <span>Hand-built · HTML, CSS &amp; JS</span>
+</footer>
+
+<script>
+{
+const P=[
+ {id:'omniscol',f:'llm',yr:'2026',t:'Omniscol',role:'Internship · AI Localization & Automation',line:'Self-checking translation pipeline: <b>60% fewer manual review cycles</b>.',
+  h:'Translation that checks itself, across 5 languages.',
+  pb:'Translation at scale fails quietly: missing keys, broken placeholders like {name}, wording that drifts between languages, until parts of the product stop making sense.',
+  did:'Treated it as a systems problem. The pipeline pulls the latest source files from the API, splits large sets into chunks to stay within limits, translates under strict structure rules on Vertex AI with MCP, validates keys, placeholders, HTML and JSON, retries on failure and fills only what is missing. Outputs are cross-checked between several models, and a concept-based glossary keeps terminology consistent. A separate workflow manages keys from one source of truth and onboards new languages through REST APIs.',
+  res:'60% fewer manual review cycles, consistent terminology in 5 languages, and new-language setup automated.',
+  st:['Google Vertex AI','MCP','Python','REST APIs','NLP','Validation'],note:'Described from public information only; internal material stays under NDA.'},
+ {id:'careerforge',f:'llm full',yr:'2026',t:'CareerForge',role:'GDG Hackathon · with Abijith Palakkal Godson',line:'One CV upload, a tailored application per company. <b>Google badge</b>.',
+  h:'Upload your CV once. Get a tailored application for every company.',
+  pb:'Students spend hours rewriting CVs, drafting cover letters and tracking applications across several platforms.',
+  did:'Gemini reads the CV, matches the student to suitable jobs, rewrites the CV per company, drafts a tailored cover letter and tracks every application in one dashboard. A human approves each step until the student trusts the system.',
+  res:'A working end-to-end pipeline built in one day at GDG Build with AI 2026, recognised with a Google badge. Next: a smoother experience and a campus-level rollout.',
+  st:['Gemini 1.5 Pro','Vertex AI','Firebase','Claude','Full-stack'],note:'Team project: built with Abijith Palakkal Godson.'},
+ {id:'egirine',f:'ml full',yr:'2025',t:'Egirine',role:'Internship · AI Recommendation System',line:'Bicycle-route ad recommender: <b>+35% relevance</b>.',
+  h:'The right ad on the right bicycle route.',
+  pb:'The client placed ads along bicycle routes with no data on which ad fits which route and rider.',
+  did:'Built a recommender combining collaborative filtering and classification on 10,000 data points, with features engineered from geolocation and user behaviour, then shipped it as an interactive Streamlit platform with ranked suggestions and performance insights.',
+  res:'Recommendation relevance up 35%; the client team used the dashboard to plan placements.',
+  st:['Python','scikit-learn','Collaborative filtering','Feature engineering','Streamlit']},
+ {id:'wellpack',f:'full',yr:'2025–26',t:'Wellpack',role:'Company project · Contextual weather data',line:'Weather context for campaign data, <b>deployed to production</b>.',
+  h:'Every campaign message, enriched with the weather where it happens.',
+  pb:'Campaign datasets mention places and events but carry no weather context to plan around.',
+  did:'Users upload a structured file of messages; the system parses the text to extract locations, geocodes them to latitude, longitude and altitude, and attaches weather data. I added regression forecasting and map views, and built the front end, back end and data pipeline.',
+  res:'Deployed to production as a full-stack web app.',
+  st:['Python','Geocoding','Weather APIs','Regression','Full-stack','Data viz']},
+ {id:'cloudy',f:'llm',yr:'2026',t:'Cloudy',role:'Personal project · Local AI',line:'A weather assistant on a <b>local AI model and Raspberry Pi</b>, via Telegram.',
+  h:'A personal AI weather companion that runs at home.',
+  pb:'Checking the forecast every morning, and deciding what to wear before college or a trip, is a small daily chore.',
+  did:'Built an assistant on a local AI model running on a Raspberry Pi, connected to weather data through MCP. It sends updates and advice through Telegram, and helps plan trips ahead.',
+  res:'Runs daily for my own routine: a small, real problem solved end to end with local AI, no cloud model needed.',
+  st:['Local LLM','Raspberry Pi','MCP','Python','Telegram bot']},
+ {id:'asterfox',f:'ml',yr:'2025',t:'AsterFox',role:'Project · Digital wine cellar',line:'Quiz-based recommender: <b>+28% accuracy</b> over baseline.',
+  h:'Wine recommendations for users with no history.',
+  pb:'A recommender has nothing to go on for a brand-new user: the cold-start problem.',
+  did:'Designed a quiz that captures preferences (age, wine type, taste profile, usage context) and combined it with machine-learning scoring, inside an interactive Streamlit app where users refine results in real time.',
+  res:'+28% accuracy over baseline across 50 profiles.',
+  st:['Python','scikit-learn','Recommenders','Cold start','Streamlit']}
+];
+const list=document.getElementById('list');
+list.innerHTML=P.map(p=>`<button class="proj glass" data-id="${p.id}" data-f="${p.f}" aria-haspopup="dialog"><div class="yr mono">${p.yr}</div><div><h3>${p.t}</h3><div class="role mono">${p.role}</div></div><p>${p.line}</p><div class="go" aria-hidden="true">↗</div></button>`).join('');
+const dlg=document.getElementById('cs'),body=document.getElementById('cs-body');
+const open=id=>{const p=P.find(x=>x.id===id);if(!p)return;
+ body.innerHTML=`<div class="cs-top"><div><div class="meta mono">${p.role} · ${p.yr}</div><h3 id="cs-title">${p.h}</h3></div><button class="x" type="button" aria-label="Close case study">×</button></div>
+ <div><h4 class="mono">Problem</h4><p>${p.pb}</p></div><div><h4 class="mono">What I did</h4><p>${p.did}</p></div>
+ <div class="res"><h4 class="mono">Result</h4><p>${p.res}</p></div><div class="tags">${p.st.map(s=>`<span class="mono">${s}</span>`).join('')}</div>${p.note?`<p class="note">${p.note}</p>`:''}`;
+ body.querySelector('.x').onclick=()=>dlg.close();
+ if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+ if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)};
+list.addEventListener('click',e=>{const b=e.target.closest('.proj');if(b)open(b.dataset.id)});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{if(P.some(p=>'#'+p.id===location.hash))history.replaceState(null,'','#work')});
+const fromHash=()=>{const h=location.hash.slice(1);if(P.some(p=>p.id===h))open(h)};
+addEventListener('hashchange',fromHash);fromHash();
+const chips=document.querySelectorAll('.chip');
+chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.f;
+ list.querySelectorAll('.proj').forEach(p=>p.hidden=!(f==='all'||p.dataset.f.split(' ').includes(f)))}));
+document.getElementById('copy').addEventListener('click',async()=>{const o=document.getElementById('copied');
+ try{await navigator.clipboard.writeText('jithushaji3377@gmail.com');o.textContent='Email copied.'}catch(e){o.textContent='Copy blocked here: jithushaji3377@gmail.com'}});
+const clk=document.getElementById('clock');
+const tick=()=>{try{clk.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'})}catch(e){}};
+tick();setInterval(tick,15000);
+document.getElementById('yr').textContent=new Date().getFullYear();
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hdr=document.querySelector('header');
+const onScroll=()=>hdr.classList.toggle('scrolled',scrollY>24);addEventListener('scroll',onScroll,{passive:true});onScroll();
+document.addEventListener('pointermove',e=>{const g=e.target.closest&&e.target.closest('.glass');if(!g)return;const r=g.getBoundingClientRect();
+ g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+const tasks=['VALIDATING PLACEHOLDERS','RANKING ADS','GEOCODING MESSAGES','MATCHING CVS','CHECKING THE SKY'];
+const taskEl=document.getElementById('task');let ti=0;
+if(motion)setInterval(()=>{taskEl.classList.add('out');setTimeout(()=>{ti=(ti+1)%tasks.length;taskEl.textContent=tasks[ti];taskEl.classList.remove('out')},350)},2800);
+if(motion&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);
+ const b=en.target,n=+b.dataset.n,t0=performance.now(),dur=900;
+ const step=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=b.dataset.p+v+b.dataset.s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})},{threshold:.6});
+ document.querySelectorAll('.proof b').forEach(b=>io.observe(b))}
+const cv=document.getElementById('net'),x=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,pts=[],mouse={x:-999,y:-999};const dpr=Math.min(devicePixelRatio||1,2);
+const size=()=>{W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
+ const n=Math.min(80,Math.floor(innerWidth*innerHeight/17000));
+ pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25*dpr,vy:(Math.random()-.5)*.25*dpr}))};
+addEventListener('resize',size);addEventListener('pointermove',e=>{mouse.x=e.clientX*dpr;mouse.y=e.clientY*dpr});size();
+const D=140*dpr;
+const frame=()=>{x.clearRect(0,0,W,H);
+ for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+ for(let i=0;i<pts.length;i++){const a=pts[i];
+  for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+   if(d<D){x.strokeStyle=`rgba(83,232,255,${(1-d/D)*.16})`;x.lineWidth=dpr*.7;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+  x.fillStyle=Math.hypot(a.x-mouse.x,a.y-mouse.y)<D*1.3?'rgba(255,181,71,.9)':'rgba(83,232,255,.55)';
+  x.beginPath();x.arc(a.x,a.y,1.4*dpr,0,7);x.fill()}
+ if(!reduce&&!document.hidden)requestAnimationFrame(frame)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reduce)requestAnimationFrame(frame)});
+frame();
+}
+</script>
+</body>
+</html>
