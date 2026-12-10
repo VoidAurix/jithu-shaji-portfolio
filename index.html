@@ -4,8 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jithu Shaji — AI Systems &amp; Automation</title>
-<meta name="claude:search" content="A dark, futuristic personal portfolio for an AI and data science student, with frosted-glass panels, a glowing animated HUD core and a moving neural-network background. Visitors filter projects, open detailed case studies, read experience and skills, and get contact details. Resembles a sci-fi assistant interface or a developer landing page.">
+<meta name="claude:search" content="A dark, futuristic personal portfolio for an AI and data science student, with frosted-glass panels, a glowing animated HUD core, a moving neural-network background and a small glass robot helper that guides visitors and reacts to each section. Visitors filter projects, open detailed case studies, see the project being built now, read experience and skills, and get contact details. Resembles a sci-fi assistant interface or a developer landing page.">
 <meta name="description" content="Jithu Shaji, AI & Data Science student in Paris, builds LLM pipelines, recommender systems and automation that ship. Open to AI/Data internships and alternance in 2027.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2304070b%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%2353e8ff%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#04070b">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://voidaurix.github.io/jithu-shaji-portfolio/">
 <meta property="og:title" content="Jithu Shaji — AI Systems & Automation">
 <meta property="og:description" content="LLM pipelines, recommenders and automation that ship. Paris · open to 2027 internships and alternance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +20,7 @@
    PICTURE: the glowing core with live readouts of real results, over a neural net
    COLOUR/TYPE: near-black ground, cyan signal, amber for "manual"; Space Grotesk + JetBrains Mono
    LAYOUT: hero split, proof strip, filterable project index → case-study dialogs, timeline, contact */
-:root{color-scheme:dark;--bg:#04070b;--ink:#e8f3f7;--mute:#93abb5;--dim:#5f7a86;--cyan:#53e8ff;--cyan-d:rgba(83,232,255,.13);--amber:#ffb547;--edge:rgba(160,230,245,.16);--edge2:rgba(160,230,245,.34);--r:18px;--ease:cubic-bezier(.22,1,.36,1)}
+:root{color-scheme:dark;--bg:#04070b;--ink:#e8f3f7;--mute:#93abb5;--dim:#6d8a96;--cyan:#53e8ff;--cyan-d:rgba(83,232,255,.13);--amber:#ffb547;--edge:rgba(160,230,245,.16);--edge2:rgba(160,230,245,.34);--r:18px;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -62,7 +66,7 @@ nav ul{display:flex;gap:2px;list-style:none;overflow-x:auto;scrollbar-width:none
 nav ul a{display:block;padding:10px 13px;border-radius:10px;color:var(--mute);font-size:14px;white-space:nowrap;transition:color .2s var(--ease),background .2s var(--ease)}
 nav ul a:hover{color:var(--ink);background:var(--cyan-d)}
 .nav-cta{min-height:40px;padding:0 16px;font-size:14px;flex:none}
-@media (max-width:760px){nav{flex-wrap:wrap}nav ul{order:3;width:100%}.nav-cta{margin-left:auto}}
+@media (max-width:760px){header{position:relative;top:0}nav{flex-wrap:wrap;padding:8px 10px 6px 16px}nav ul{order:3;width:100%}nav ul a{padding:8px 10px}.nav-cta{margin-left:auto}.glass{backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%)}}
 </style>
 <header class="wrap">
   <nav class="glass" aria-label="Main">
@@ -90,6 +94,8 @@ h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 40px rgba(83,232,255,.
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .loc{margin-top:34px;display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
 .loc span::before{content:"◆ ";color:var(--cyan)}
+.nowlink{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:13px;color:var(--cyan);border-bottom:1px dashed rgba(83,232,255,.4);padding-bottom:3px}
+.nowlink i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);animation:pulse 1.6s var(--ease) infinite}
 .core{position:relative;aspect-ratio:1;width:100%;max-width:450px;justify-self:center}
 .core svg{width:100%;height:100%;overflow:visible}
 .ring{transform-origin:50% 50%;transform-box:view-box}
@@ -107,21 +113,23 @@ h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 40px rgba(83,232,255,.
 .d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.34s}.d4{animation-delay:.46s}.d5{animation-delay:.6s}
 @keyframes rise{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.in{opacity:1;transform:none}}
-@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:36px;min-height:0}.core{max-width:320px;order:-1}}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:36px;min-height:0}.core{max-width:250px;margin-top:8px}}
 @media (max-width:560px){.readout{display:none}}
 </style>
   <div class="wrap hero">
     <div>
       <div class="status glass mono in d1"><i></i>ONLINE · <b>open to AI/Data internship (Mar 2027) &amp; alternance 2027</b></div>
-      <h1 class="in d2">I build AI that does the <em>work</em> — and ships.</h1>
+      <h1 class="in d2" data-byte="He wrote that headline himself. Bold. I approve." data-g="present">I build AI that does the <em>work</em> — and ships.</h1>
       <p class="lede in d3">AI &amp; Data Science student at <strong>Aivancity, Paris</strong>. I turn slow, manual processes into <strong>LLM pipelines, recommenders and automation</strong> that run in production, for companies and for my own projects.</p>
       <div class="cta in d4">
         <a href="#work" class="btn pri">See the work →</a>
         <a href="#contact" class="btn ghost">Get in touch</a>
+        <a href="https://github.com/VoidAurix" class="btn ghost">GitHub ↗</a>
       </div>
+      <a href="#now" class="nowlink mono in d5"><i></i>Now: leading a fully local AI assistant build →</a>
       <div class="loc mono in d5"><span>Based in Paris</span><span>English C2</span><span>French — learning</span></div>
     </div>
-    <div class="core in d3" aria-hidden="true">
+    <div class="core in d3" aria-hidden="true" data-byte="This is my office. Nice view, right?" data-g="wave">
       <svg viewBox="0 0 400 400">
         <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#53e8ff" stop-opacity=".55"/><stop offset=".45" stop-color="#53e8ff" stop-opacity=".08"/><stop offset="1" stop-color="#53e8ff" stop-opacity="0"/></radialGradient></defs>
         <circle cx="200" cy="200" r="150" fill="url(#g)"/>
@@ -145,14 +153,44 @@ h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 40px rgba(83,232,255,.
 .proof span{font-size:14px;color:var(--mute)}
 @media (max-width:760px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-  <div class="wrap" aria-label="Results at a glance">
+  <div class="wrap" role="region" aria-label="Results at a glance">
     <div class="proof">
-      <div><b data-n="60" data-p="−" data-s="%">−60%</b><span>manual review cycles on a production translation pipeline</span></div>
-      <div><b data-n="35" data-p="+" data-s="%">+35%</b><span>recommendation relevance on 10,000 data points</span></div>
-      <div><b data-n="28" data-p="+" data-s="%">+28%</b><span>accuracy over baseline on a cold-start recommender</span></div>
-      <div><b data-n="6" data-p="" data-s="">6</b><span>AI and data systems built: 2 internships, 1 hackathon, 3 projects</span></div>
+      <div data-byte="I checked this one personally. Real production numbers." data-g="inspect"><b data-n="60" data-p="−" data-s="%">−60%</b><span>manual review cycles on a production translation pipeline</span></div>
+      <div data-byte="10,000 data points. He likes his data messy and his results clean." data-g="point"><b data-n="35" data-p="+" data-s="%">+35%</b><span>recommendation relevance on 10,000 data points</span></div>
+      <div data-byte="Cold start, solved. Unlike me every morning." data-g="think"><b data-n="28" data-p="+" data-s="%">+28%</b><span>accuracy over baseline on a cold-start recommender</span></div>
+      <div data-byte="Seven systems and counting. The empire is growing." data-g="present"><b data-n="7" data-p="" data-s="">7</b><span>AI and data systems: 2 internships, 1 hackathon, 1 team-led build, 3 projects</span></div>
     </div>
   </div>
+
+<style>
+.now{padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;gap:18px}
+.now-head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;font-size:12.5px}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--amber);letter-spacing:.12em}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber);animation:pulse 1.6s var(--ease) infinite}
+.now .role{color:var(--mute)}
+.now h2{font-size:clamp(28px,3.6vw,44px)}
+.now .sub{margin-top:0;max-width:760px}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;margin-top:6px}
+.pipe span{padding:10px 14px;border-radius:10px;border:1px solid var(--edge);background:rgba(6,12,18,.6);animation:lit 5s var(--ease) infinite}
+.pipe span:nth-of-type(2){animation-delay:1s}.pipe span:nth-of-type(3){animation-delay:2s}.pipe span:nth-of-type(4){animation-delay:3s}.pipe span:nth-of-type(5){animation-delay:4s}
+.pipe em{color:var(--dim);font-style:normal}
+@keyframes lit{0%,16%{border-color:rgba(83,232,255,.7);background:var(--cyan-d);color:var(--cyan)}24%,100%{border-color:var(--edge);background:rgba(6,12,18,.6);color:var(--ink)}}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badges span{font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,181,71,.35);color:var(--amber)}
+.now .btn{align-self:flex-start}
+</style>
+  <section id="now" class="wrap" style="padding-bottom:0">
+    <div class="now glass aura" data-t="Sovereign AI assistant · now" data-k="Team lead of 3 · no cloud calls" data-s="Local LLM|OCR|Semantic search" data-byte="This is the big one: local AI, zero cloud, and he leads the team." data-g="build">
+      <div class="now-head mono"><span class="live"><i></i>NOW BUILDING</span><span class="role">Academic–industry project · Team lead · team of 3</span></div>
+      <h2>A sovereign AI assistant for an architecture firm.</h2>
+      <p class="sub">A fully local assistant that lets staff ask questions in plain language about their project documents and get answers with sources. Everything runs on-premise, with no cloud calls. I lead a team of three and drive the architecture, development and client meetings.</p>
+      <div class="pipe mono" data-byte="Documents in, sourced answers out. Not magic. Engineering." data-g="point" aria-label="Pipeline: documents, OCR ingestion, semantic search, local LLM, answer with sources">
+        <span>Project documents</span><em>→</em><span>OCR ingestion</span><em>→</em><span>Semantic search</span><em>→</em><span>Local LLM</span><em>→</em><span>Answer + sources</span>
+      </div>
+      <div class="badges mono"><span>On-premise</span><span>No cloud calls</span><span>Every answer cites its source</span></div>
+      <button class="btn ghost" type="button" data-open="sovereign">Read the case study →</button>
+    </div>
+  </section>
 
 <style>
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:36px}
@@ -226,12 +264,12 @@ dialog[open]{animation:pop .22s var(--ease)}
     <div class="kicker mono">What I build</div>
     <h2>From a manual process to a system that runs on its own.</h2>
     <div class="svc">
-      <article class="card glass">
+      <article class="card glass" data-byte="LLMs are his thing. He makes them check their own work." data-g="point">
         <h3>LLM pipelines &amp; agents</h3>
         <p>Multilingual and multi-step LLM workflows with validation, retries and model cross-checks, connected to real tools through MCP.</p>
-        <p class="from mono">Proven at <b>Omniscol · CareerForge · Cloudy</b></p>
+        <p class="from mono">Proven at <b>Sovereign AI · Omniscol · CareerForge · Cloudy</b></p>
       </article>
-      <article class="card glass">
+      <article class="card glass" data-byte="Recommenders too. Honestly, show-off." data-g="think">
         <h3>Recommenders &amp; ML</h3>
         <p>Collaborative filtering, classification and cold-start strategies, from feature engineering to evaluation against a baseline.</p>
         <p class="from mono">Proven at <b>Egirine · AsterFox</b></p>
@@ -260,15 +298,27 @@ dialog[open]{animation:pop .22s var(--ease)}
 .tl .when{font-size:12px;color:var(--cyan);margin-bottom:8px}
 .tl .what{font-size:14px;color:var(--mute);margin:2px 0 12px}
 .tl ul{padding-left:18px;color:#c6d7de;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.tl .lead{grid-column:span 2;border-color:rgba(255,181,71,.3)}
+.tl .lead .when{color:var(--amber)}
 .side{grid-column:span 2;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline}
 .side p{color:var(--mute);font-size:15px;flex:1 1 380px}
-@media (max-width:760px){.tl{grid-template-columns:1fr}.side{grid-column:span 1}}
+@media (max-width:760px){.tl{grid-template-columns:1fr}.side,.tl .lead{grid-column:span 1}}
 </style>
   <section id="experience" class="wrap">
     <div class="kicker mono">Experience</div>
     <h2>Where the work happened.</h2>
     <div class="tl">
-      <article class="glass">
+      <article class="glass lead" data-t="Team lead · 2026 → now" data-k="Architecture, development, client meetings" data-byte="Team lead already. I’m proud of him. Don’t tell him." data-g="present">
+        <div class="when mono">2026 → now</div>
+        <h3>Sovereign AI assistant · architecture firm</h3>
+        <div class="what">Team lead · academic–industry project · team of 3</div>
+        <ul>
+          <li>Leading architecture, development and client meetings for a fully local, on-premise AI assistant.</li>
+          <li>Pipeline: document ingestion with OCR, semantic search, a local LLM and a web interface, with no cloud calls.</li>
+          <li>Staff ask questions in natural language and get answers with sources.</li>
+        </ul>
+      </article>
+      <article class="glass" data-t="Omniscol · 2026" data-k="−60% review cycles · 5 languages" data-s="Vertex AI|MCP|Python" data-byte="Where the −60% happened. The pipeline checks its own translations." data-g="inspect">
         <div class="when mono">May 2026 →</div>
         <h3>Omniscol</h3>
         <div class="what">AI Localization &amp; Automation, then Data Analyst</div>
@@ -278,7 +328,7 @@ dialog[open]{animation:pop .22s var(--ease)}
           <li>Validation scripts that catch placeholder, formatting and concept errors before human review.</li>
         </ul>
       </article>
-      <article class="glass">
+      <article class="glass" data-t="Egirine · 2025" data-k="+35% recommendation relevance" data-s="scikit-learn|Streamlit" data-byte="His first AI internship. The client team actually used his dashboard." data-g="point">
         <div class="when mono">Aug 2025</div>
         <h3>Egirine</h3>
         <div class="what">AI Recommendation System Intern</div>
@@ -306,7 +356,7 @@ dialog[open]{animation:pop .22s var(--ease)}
   <section id="stack" class="wrap">
     <div class="kicker mono">Toolkit</div>
     <h2>The stack behind the systems.</h2>
-    <div class="stack">
+    <div class="stack" data-byte="He uses all of this for real. I watched." data-g="inspect">
       <div class="glass"><h4 class="mono">LLMs &amp; agents</h4><p>Vertex AI · Gemini<br>MCP · AI agents<br>Prompt engineering<br>Local models</p></div>
       <div class="glass"><h4 class="mono">ML</h4><p>scikit-learn<br>Recommenders<br>Classification · Regression<br>Clustering · NLP basics</p></div>
       <div class="glass"><h4 class="mono">Data</h4><p>Python · SQL<br>pandas · NumPy<br>Matplotlib · Seaborn<br>Power BI · Excel</p></div>
@@ -332,9 +382,9 @@ dialog[open]{animation:pop .22s var(--ease)}
     <div class="about">
       <div class="glass">
         <p>I'm <strong>Jithu Shaji</strong>, a third-year AI &amp; Data Science student in Aivancity's Grande École programme in Paris. I like problems where a model has to survive real data and real users.</p>
-        <p>I've shipped AI inside companies, won a Google badge at a hackathon, and build my own tools on the side, like <strong>Cloudy</strong>, a local-AI weather assistant on a Raspberry Pi. Retail and inventory jobs taught me to deliver under pressure.</p>
+        <p>Right now I'm leading a team of three building a fully local AI assistant for an architecture firm. Before that I shipped AI inside companies, won a Google badge at a hackathon, and build my own tools on the side, like <strong>Cloudy</strong>, a local-AI weather assistant on a Raspberry Pi. Retail and inventory jobs taught me to deliver under pressure.</p>
       </div>
-      <div class="facts">
+      <div class="facts" data-byte="English C2. French... il essaie. Give him a year." data-g="think">
         <div><small class="mono">Education</small><span>Aivancity · Bachelor AI &amp; Data, 2027</span></div>
         <div><small class="mono">Open to</small><span>Internship Mar 2027 · Alternance 2027</span></div>
         <div><small class="mono">Languages</small><span>English C2 · Malayalam, Tamil, Hindi · French A1</span></div>
@@ -353,7 +403,7 @@ dialog[open]{animation:pop .22s var(--ease)}
 footer{padding:40px 0 50px;color:var(--dim);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </style>
   <section id="contact" class="wrap">
-    <div class="contact glass aura">
+    <div class="contact glass aura" data-t="Hire Jithu" data-k="jithushaji3377@gmail.com" data-byte="This is where you hire him. Go on, I’ll wait right here." data-g="present">
       <div class="kicker mono">Contact</div>
       <h2>Hiring for AI or data in Paris? Let's talk.</h2>
       <p class="sub">Internship from March 2027, alternance in 2027,, or a process you want automated.</p>
@@ -361,6 +411,7 @@ footer{padding:40px 0 50px;color:var(--dim);font-size:12.5px;display:flex;justif
         <a href="mailto:jithushaji3377@gmail.com?subject=Opportunity%20for%20Jithu" class="btn pri">Email me →</a>
         <button class="btn ghost" id="copy" type="button">Copy email</button>
         <a href="https://www.linkedin.com/in/linkdn-jithu-shaji" class="btn ghost">LinkedIn ↗</a>
+        <a href="https://github.com/VoidAurix" class="btn ghost">GitHub ↗</a>
       </div>
       <div class="addr mono"><span>jithushaji3377@gmail.com</span><span>Paris, France</span></div>
       <div id="copied" class="mono" aria-live="polite"></div>
@@ -368,45 +419,133 @@ footer{padding:40px 0 50px;color:var(--dim);font-size:12.5px;display:flex;justif
   </section>
 </main>
 
+<style>
+.pet{--pw:116px;position:absolute;left:0;top:0;z-index:20;width:var(--pw);transform:translate(var(--x,0px),var(--y,0px));transition:transform 1.6s cubic-bezier(.45,.05,.35,1);will-change:transform}
+.pet.dock{position:fixed}
+.pet-btn{display:block;background:none;border:0;padding:0;cursor:pointer;width:var(--pw);height:calc(var(--pw)*.93);border-radius:30px;transition:transform .25s var(--ease)}
+.pet.flip .pet-btn{transform:scaleX(-1)}
+.bot{width:var(--pw);height:calc(var(--pw)*.93);overflow:visible;filter:drop-shadow(0 12px 22px rgba(83,232,255,.35));animation:float 3.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.bot .armL{transform-box:view-box;transform-origin:22px 58px;transition:transform .35s var(--ease)}
+.bot .armR{transform-box:view-box;transform-origin:97px 56px;transition:transform .35s var(--ease)}
+.bot .look{transition:transform .18s ease-out}
+.bot .eyes{transform-box:view-box;transform-origin:60px 55px;animation:blink 5.5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+.bot .tool,.bot .zzz,.bot .mag,.blocks{opacity:0;transition:opacity .3s var(--ease)}
+.bot .tool{transform-box:view-box;transform-origin:100px 66px}
+.pet.wave .armL{animation:wave .55s ease-in-out 4}
+@keyframes wave{50%{transform:rotate(-28deg)}}
+.pet.point .armL{transform:rotate(-72deg)}
+.pet.inspect .armL{transform:rotate(-38deg)}.pet.inspect .mag{opacity:1}.pet.inspect .look{transform:translate(-3px,-1px)!important}
+.pet.think .armR{transform:rotate(-62deg)}.pet.think .look{transform:translate(2px,-3px)!important}
+.pet.present .armL{transform:rotate(-12deg)}.pet.present .armR{transform:rotate(30deg)}
+.pet.present .bot,.pet.jump .bot{animation:jump .75s var(--ease)}
+@keyframes jump{30%{transform:translateY(-24px) scale(1.04,.96)}62%{transform:translateY(0) scale(1.07,.92)}100%{transform:none}}
+.pet.build .tool{opacity:1;animation:tap .42s ease-in-out infinite}
+@keyframes tap{50%{transform:rotate(-26deg)}}
+.pet.build .blocks{opacity:1}
+.blocks{position:absolute;left:-24px;bottom:6px;display:flex;flex-direction:column-reverse;gap:3px}
+.blocks i{width:16px;height:16px;border-radius:4px;border:1px solid rgba(160,240,255,.6);background:rgba(83,232,255,.22);box-shadow:0 0 10px rgba(83,232,255,.35);animation:stack 2.4s var(--ease) infinite}
+.blocks i:nth-child(2){animation-delay:.8s}.blocks i:nth-child(3){animation-delay:1.6s}
+@keyframes stack{0%{opacity:0;transform:translateY(-14px)}25%,80%{opacity:1;transform:none}100%{opacity:0}}
+.pet.walk .bot{animation:bob .38s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-4deg)}}
+.pet.walk .legs rect:first-child{animation:step .38s ease-in-out infinite}.pet.walk .legs rect:last-child{animation:step .38s ease-in-out .19s infinite}
+@keyframes step{50%{transform:translateY(-5px)}}
+.pet.sleep .eyes{animation:none;transform:scaleY(.12)}
+.pet.sleep .zzz{opacity:1;animation:zz 2s ease-in-out infinite}
+@keyframes zz{50%{transform:translate(4px,-6px)}}
+.bubble{position:absolute;bottom:calc(var(--pw)*.9);right:6px;width:max-content;max-width:min(260px,72vw);padding:11px 14px;border-radius:14px 14px 4px 14px;font-size:13.5px;line-height:1.45;color:var(--ink);background:rgba(8,18,26,.82);border:1px solid var(--edge2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;transform:translateY(6px) scale(.96);transform-origin:bottom right;transition:opacity .25s var(--ease),transform .25s var(--ease);pointer-events:none}
+.pet.left .bubble{right:auto;left:6px;border-radius:14px 14px 14px 4px;transform-origin:bottom left}
+.pet.below .bubble{bottom:auto;top:calc(var(--pw)*.94);border-radius:4px 14px 14px 14px}
+.pet.talk .bubble{opacity:1;transform:none}
+.bubble{max-width:min(290px,76vw)}
+.bubble .bt{display:block;font-size:12.5px;color:var(--cyan);font-weight:600;margin-bottom:3px}
+.bubble .bk{display:block;margin-top:7px;font-size:11.5px;color:var(--amber)}
+.bubble .bs{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.bubble .bs span{font-size:10.5px;padding:2px 7px;border-radius:6px;border:1px solid var(--edge);color:var(--mute)}
+.bubble .bt:empty,.bubble .bk:empty,.bubble .bs:empty{display:none}
+.bot .jet{opacity:0;transform-box:view-box;transform-origin:60px 104px;transition:opacity .2s}
+.pet.fly .jet{opacity:1;animation:jet .12s linear infinite alternate}
+@keyframes jet{to{transform:scaleY(1.35)}}
+.pet-x{position:absolute;top:-6px;right:-2px;width:30px;height:30px;border-radius:50%;border:1px solid var(--edge2);background:rgba(8,18,26,.85);color:var(--mute);font-size:15px;cursor:pointer;opacity:0;transition:opacity .2s var(--ease)}
+.pet:hover .pet-x,.pet-x:focus-visible{opacity:1}
+.pet.away{position:fixed;transform:translate(var(--x),calc(var(--y) + var(--pw)*.68))}
+.pet.away .bubble,.pet.away .pet-x,.pet.away .blocks{display:none}
+@media (max-width:760px){.pet{--pw:88px!important}.pet-x{opacity:1}}
+</style>
+<div class="pet" id="pet">
+  <div class="bubble" id="bubble" aria-hidden="true"><b class="bt"></b><span class="bx"></span><span class="bk mono"></span><span class="bs mono"></span></div>
+  <div class="blocks" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button class="pet-btn" id="petBtn" type="button" aria-label="Byte, Jithu’s robot friend. Click him.">
+    <svg class="bot" viewBox="0 0 120 112" aria-hidden="true">
+      <defs>
+        <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4f9ff" stop-opacity=".62"/><stop offset=".45" stop-color="#53e8ff" stop-opacity=".26"/><stop offset="1" stop-color="#127a93" stop-opacity=".55"/></linearGradient>
+        <radialGradient id="ey" cx=".5" cy=".62" r=".7"><stop offset="0" stop-color="#8ff3ff"/><stop offset=".55" stop-color="#1b6f84"/><stop offset="1" stop-color="#041a22"/></radialGradient>
+      </defs>
+      <ellipse cx="60" cy="108" rx="30" ry="4" fill="#53e8ff" opacity=".22"/>
+      <g class="jet"><path d="M41.5 101 Q46.5 116 51.5 101Z" fill="#ffb547"/><path d="M68.5 101 Q73.5 116 78.5 101Z" fill="#ffb547"/><path d="M44 101 Q46.5 109 49 101Z" fill="#fff3d6"/><path d="M71 101 Q73.5 109 76 101Z" fill="#fff3d6"/></g><g class="legs" fill="url(#gl)" stroke="#c8faff" stroke-opacity=".6"><rect x="40" y="84" width="13" height="19" rx="6.5"/><rect x="67" y="84" width="13" height="19" rx="6.5"/></g>
+      <g class="tool"><rect x="98" y="44" width="5" height="26" rx="2.5" fill="#ffb547"/><rect x="92" y="40" width="17" height="9" rx="3" fill="#ffd28a"/></g>
+      <g class="armR" fill="url(#gl)" stroke="#c8faff" stroke-opacity=".6"><rect x="94" y="54" width="11" height="22" rx="5.5" transform="rotate(-18 99 54)"/><circle cx="106" cy="74" r="7.5"/></g>
+      <g class="armL" fill="url(#gl)" stroke="#c8faff" stroke-opacity=".6"><rect x="13" y="32" width="11" height="28" rx="5.5" transform="rotate(-12 18 58)"/><circle cx="14" cy="28" r="9"/><circle cx="8" cy="21" r="3.2"/><circle cx="14" cy="18" r="3.2"/><circle cx="20" cy="21" r="3.2"/><g class="mag" fill="none"><circle cx="6" cy="14" r="9" stroke="#ffb547" stroke-width="2.4" fill="rgba(255,255,255,.12)"/><path d="M12 20 l6 6" stroke="#ffb547" stroke-width="3" stroke-linecap="round"/></g></g>
+      <rect x="22" y="22" width="76" height="68" rx="23" fill="url(#gl)" stroke="#d6fbff" stroke-opacity=".75" stroke-width="1.5"/>
+      <rect x="27" y="27" width="66" height="58" rx="19" fill="none" stroke="#fff" stroke-opacity=".08"/>
+      <path d="M35 31 Q58 24 84 31" stroke="#fff" stroke-opacity=".75" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <circle cx="88" cy="40" r="2.2" fill="#fff" opacity=".7"/>
+      <path d="M60 33 l2.2 4.6 4.8 1.6 -4.8 1.6 -2.2 4.6 -2.2 -4.6 -4.8 -1.6 4.8 -1.6z" fill="#ffb547" opacity=".9"/>
+      <g class="look"><g class="eyes"><rect x="37" y="47" width="17" height="17" rx="5.5" fill="url(#ey)" stroke="#eafdff" stroke-width="2.2"/><rect x="66" y="47" width="17" height="17" rx="5.5" fill="url(#ey)" stroke="#eafdff" stroke-width="2.2"/><circle cx="42.5" cy="52" r="2.8" fill="#fff"/><circle cx="71.5" cy="52" r="2.8" fill="#fff"/><circle cx="48" cy="58" r="1.2" fill="#fff" opacity=".8"/><circle cx="77" cy="58" r="1.2" fill="#fff" opacity=".8"/></g></g>
+      <path d="M54.5 71 Q60 75.5 65.5 71" stroke="#eafdff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <g class="zzz" fill="#8aa3ad" font-family="JetBrains Mono,monospace" font-weight="500"><text x="92" y="20" font-size="11">z</text><text x="101" y="10" font-size="8">z</text></g>
+    </svg>
+  </button>
+  <button class="pet-x" id="petX" type="button" aria-label="Tuck Byte away">×</button>
+</div>
+
 <footer class="wrap mono">
   <span>© <span id="yr">2026</span> Jithu Shaji</span>
-  <span>Hand-built · HTML, CSS &amp; JS</span>
+  <span>Hand-built · HTML, CSS &amp; JS · <a href="https://github.com/VoidAurix/jithu-shaji-portfolio" style="color:var(--mute);text-decoration:underline">source on GitHub</a></span>
 </footer>
 
 <script>
 {
 const P=[
- {id:'omniscol',f:'llm',yr:'2026',t:'Omniscol',role:'Internship · AI Localization & Automation',line:'Self-checking translation pipeline: <b>60% fewer manual review cycles</b>.',
+ {id:'sovereign',k:'Team lead · local LLM, OCR, semantic search · on-premise',b:'The current build. Ask him about it, he lights up.',g:'build',f:'llm full',yr:'Now',t:'Sovereign AI assistant',role:'Academic–industry project · Team lead',line:'Fully local document Q&amp;A with sources: <b>no cloud calls</b>.',
+  h:'Ask your project documents a question. Get a sourced answer, and nothing leaves the building.',
+  pb:'An architecture firm keeps its knowledge in project documents, many of them scanned, and that data cannot be sent to cloud AI services.',
+  did:'I lead a team of three and drive the architecture, development and client meetings. The system ingests documents with OCR, indexes them for semantic search, and answers natural-language questions with a local LLM that cites its sources, all through a web interface running on the firm\'s own servers.',
+  res:'In progress. The goal: staff get answers with sources in plain language, while every document stays on-premise.',
+  st:['Local LLM','Semantic search','OCR','Document ingestion','Web interface','On-premise'],note:'Ongoing project; client details stay confidential.'},
+ {id:'omniscol',k:'−60% manual review cycles · 5 languages',b:'The pipeline that checks itself. My personal favourite.',g:'inspect',f:'llm',yr:'2026',t:'Omniscol',role:'Internship · AI Localization & Automation',line:'Self-checking translation pipeline: <b>60% fewer manual review cycles</b>.',
   h:'Translation that checks itself, across 5 languages.',
   pb:'Translation at scale fails quietly: missing keys, broken placeholders like {name}, wording that drifts between languages, until parts of the product stop making sense.',
   did:'Treated it as a systems problem. The pipeline pulls the latest source files from the API, splits large sets into chunks to stay within limits, translates under strict structure rules on Vertex AI with MCP, validates keys, placeholders, HTML and JSON, retries on failure and fills only what is missing. Outputs are cross-checked between several models, and a concept-based glossary keeps terminology consistent. A separate workflow manages keys from one source of truth and onboards new languages through REST APIs.',
   res:'60% fewer manual review cycles, consistent terminology in 5 languages, and new-language setup automated.',
   st:['Google Vertex AI','MCP','Python','REST APIs','NLP','Validation'],note:'Described from public information only; internal material stays under NDA.'},
- {id:'careerforge',f:'llm full',yr:'2026',t:'CareerForge',role:'GDG Hackathon · with Abijith Palakkal Godson',line:'One CV upload, a tailored application per company. <b>Google badge</b>.',
+ {id:'careerforge',k:'End-to-end pipeline in one day · Google badge',b:'Built in one day at a hackathon. Google noticed.',g:'present',f:'llm full',yr:'2026',t:'CareerForge',role:'GDG Hackathon · with Abijith Palakkal Godson',line:'One CV upload, a tailored application per company. <b>Google badge</b>.',
   h:'Upload your CV once. Get a tailored application for every company.',
   pb:'Students spend hours rewriting CVs, drafting cover letters and tracking applications across several platforms.',
   did:'Gemini reads the CV, matches the student to suitable jobs, rewrites the CV per company, drafts a tailored cover letter and tracks every application in one dashboard. A human approves each step until the student trusts the system.',
   res:'A working end-to-end pipeline built in one day at GDG Build with AI 2026, recognised with a Google badge. Next: a smoother experience and a campus-level rollout.',
   st:['Gemini 1.5 Pro','Vertex AI','Firebase','Claude','Full-stack'],note:'Team project: built with Abijith Palakkal Godson.'},
- {id:'egirine',f:'ml full',yr:'2025',t:'Egirine',role:'Internship · AI Recommendation System',line:'Bicycle-route ad recommender: <b>+35% relevance</b>.',
+ {id:'egirine',k:'+35% relevance on 10,000 data points',b:'Ads on bike routes, ranked by AI. Smart, right?',g:'point',f:'ml full',yr:'2025',t:'Egirine',role:'Internship · AI Recommendation System',line:'Bicycle-route ad recommender: <b>+35% relevance</b>.',
   h:'The right ad on the right bicycle route.',
   pb:'The client placed ads along bicycle routes with no data on which ad fits which route and rider.',
   did:'Built a recommender combining collaborative filtering and classification on 10,000 data points, with features engineered from geolocation and user behaviour, then shipped it as an interactive Streamlit platform with ranked suggestions and performance insights.',
   res:'Recommendation relevance up 35%; the client team used the dashboard to plan placements.',
   st:['Python','scikit-learn','Collaborative filtering','Feature engineering','Streamlit']},
- {id:'wellpack',f:'full',yr:'2025–26',t:'Wellpack',role:'Company project · Contextual weather data',line:'Weather context for campaign data, <b>deployed to production</b>.',
+ {id:'wellpack',k:'Deployed to production',b:'Weather plus data, shipped to production.',g:'point',f:'full',yr:'2025–26',t:'Wellpack',role:'Company project · Contextual weather data',line:'Weather context for campaign data, <b>deployed to production</b>.',
   h:'Every campaign message, enriched with the weather where it happens.',
   pb:'Campaign datasets mention places and events but carry no weather context to plan around.',
   did:'Users upload a structured file of messages; the system parses the text to extract locations, geocodes them to latitude, longitude and altitude, and attaches weather data. I added regression forecasting and map views, and built the front end, back end and data pipeline.',
   res:'Deployed to production as a full-stack web app.',
   st:['Python','Geocoding','Weather APIs','Regression','Full-stack','Data viz']},
- {id:'cloudy',f:'llm',yr:'2026',t:'Cloudy',role:'Personal project · Local AI',line:'A weather assistant on a <b>local AI model and Raspberry Pi</b>, via Telegram.',
+ {id:'cloudy',k:'Daily updates via Telegram · runs locally',b:'My cousin Cloudy. Lives on a Raspberry Pi. Good kid.',g:'wave',f:'llm',yr:'2026',t:'Cloudy',role:'Personal project · Local AI',line:'A weather assistant on a <b>local AI model and Raspberry Pi</b>, via Telegram.',
   h:'A personal AI weather companion that runs at home.',
   pb:'Checking the forecast every morning, and deciding what to wear before college or a trip, is a small daily chore.',
   did:'Built an assistant on a local AI model running on a Raspberry Pi, connected to weather data through MCP. It sends updates and advice through Telegram, and helps plan trips ahead.',
   res:'Runs daily for my own routine: a small, real problem solved end to end with local AI, no cloud model needed.',
   st:['Local LLM','Raspberry Pi','MCP','Python','Telegram bot']},
- {id:'asterfox',f:'ml',yr:'2025',t:'AsterFox',role:'Project · Digital wine cellar',line:'Quiz-based recommender: <b>+28% accuracy</b> over baseline.',
+ {id:'asterfox',k:'+28% accuracy over baseline',b:'Wine recommendations for total beginners. Very generous of him.',g:'think',f:'ml',yr:'2025',t:'AsterFox',role:'Project · Digital wine cellar',line:'Quiz-based recommender: <b>+28% accuracy</b> over baseline.',
   h:'Wine recommendations for users with no history.',
   pb:'A recommender has nothing to go on for a brand-new user: the cold-start problem.',
   did:'Designed a quiz that captures preferences (age, wine type, taste profile, usage context) and combined it with machine-learning scoring, inside an interactive Streamlit app where users refine results in real time.',
@@ -414,7 +553,7 @@ const P=[
   st:['Python','scikit-learn','Recommenders','Cold start','Streamlit']}
 ];
 const list=document.getElementById('list');
-list.innerHTML=P.map(p=>`<button class="proj glass" data-id="${p.id}" data-f="${p.f}" aria-haspopup="dialog"><div class="yr mono">${p.yr}</div><div><h3>${p.t}</h3><div class="role mono">${p.role}</div></div><p>${p.line}</p><div class="go" aria-hidden="true">↗</div></button>`).join('');
+list.innerHTML=P.map(p=>`<button class="proj glass" data-id="${p.id}" data-f="${p.f}" data-byte="${p.b}" data-g="${p.g}" aria-haspopup="dialog"><div class="yr mono">${p.yr}</div><div><h3>${p.t}</h3><div class="role mono">${p.role}</div></div><p>${p.line}</p><div class="go" aria-hidden="true">↗</div></button>`).join('');
 const dlg=document.getElementById('cs'),body=document.getElementById('cs-body');
 const open=id=>{const p=P.find(x=>x.id===id);if(!p)return;
  body.innerHTML=`<div class="cs-top"><div><div class="meta mono">${p.role} · ${p.yr}</div><h3 id="cs-title">${p.h}</h3></div><button class="x" type="button" aria-label="Close case study">×</button></div>
@@ -424,6 +563,7 @@ const open=id=>{const p=P.find(x=>x.id===id);if(!p)return;
  if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)};
 list.addEventListener('click',e=>{const b=e.target.closest('.proj');if(b)open(b.dataset.id)});
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.open)));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>{if(P.some(p=>'#'+p.id===location.hash))history.replaceState(null,'','#work')});
 const fromHash=()=>{const h=location.hash.slice(1);if(P.some(p=>p.id===h))open(h)};
@@ -449,11 +589,106 @@ if(motion&&'IntersectionObserver' in window){const io=new IntersectionObserver(e
  const b=en.target,n=+b.dataset.n,t0=performance.now(),dur=900;
  const step=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=b.dataset.p+v+b.dataset.s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})},{threshold:.6});
  document.querySelectorAll('.proof b').forEach(b=>io.observe(b))}
+/* Byte: Jithu's robot friend. Roams freely, but always rests in the margins, outside the content. */
+const pet=document.getElementById('pet'),bub=document.getElementById('bubble'),look=pet.querySelector('.look');
+const bT=bub.querySelector('.bt'),bX=bub.querySelector('.bx'),bK=bub.querySelector('.bk'),bS=bub.querySelector('.bs');
+const GEST=['wave','build','point','sleep','walk','inspect','think','present','jump'];
+const INTRO="Hey, I'm Byte, Jithu's friend. He's building an empire, one AI system at a time. Move your cursor and I'll brief you on whatever you're reading.";
+const IDLE=["He has more ideas than RAM. I've seen the notes.","Psst. Open to an AI internship from March 2027. Just saying.",
+ "Hire him before someone else does. I'm serious.","I'm not biased. Okay, a little.","Every number here is real. I'd know."];
+const CORNER=["Nice spot. I'll take it.","Checking the edges. All clear.","Patrolling. This place is mine, you know.","Just stretching my legs.","I stay out of your way. I'm polite like that."];
+const SECT={top:{t:'Intro',x:"You're at the start: the headline, his status, and my office, the glowing core.",g:'wave'},
+ now:{t:'Now building',x:"His current build: a fully local AI assistant. He leads a team of three.",g:'build',k:'Local LLM · OCR · semantic search · no cloud'},
+ work:{t:'Selected work',x:"Seven projects. Point at one and I'll brief you.",g:'point'},
+ build:{t:'What he builds',x:"Three things he does well, each one proven by a real project.",g:'present'},
+ experience:{t:'Experience',x:"Where the real work happened: team lead, two internships, plus the hustle.",g:'inspect'},
+ stack:{t:'Toolkit',x:"The tools behind the systems. All used for real.",g:'inspect'},
+ about:{t:'About',x:"The human behind the code. Paris, English C2, French in progress.",g:'think'},
+ contact:{t:'Contact',x:"The best part. This is where you hire him.",g:'present',k:'jithushaji3377@gmail.com'}};
+const OVERVIEW={t:'Jithu in 10 seconds',x:'AI & Data Science student in Paris. Leading a team of 3 on a fully local AI assistant. Ex-Omniscol (−60% review cycles), Google badge at a GDG hackathon.',k:'Open: AI/Data internship Mar 2027 · alternance 2027',s:['LLMs','MCP','Recommenders','Python']};
+const TIPS=['Click any project for the full case study.','Filter projects by type with the chips.','Share one project: add #careerforge to the link.',"Tuck me away with the × if you'd like."];
+let px=0,py=0,tip=0,hideT=0,moveT=0,idleT=0,restT=0,explained=null,away=false,asleep=false,mode='',lastFollow=0,ptr=null,clicks=0,sideR=true;
+const small=()=>innerWidth<760||!motion;
+const PW=()=>pet.offsetWidth,PH=()=>pet.offsetHeight;
+const wrapEl=document.querySelector('main .wrap');
+const gut=()=>{const r=wrapEl.getBoundingClientRect();return{L:r.left,R:innerWidth-r.right}};
+const sizePet=()=>{if(small()){pet.style.removeProperty('--pw');return}const g=gut();pet.style.setProperty('--pw',Math.round(Math.max(72,Math.min(116,Math.min(g.L,g.R)+26)))+'px')};
+const laneX=right=>{const g=gut(),w=PW();return right?Math.min(innerWidth-w-4,innerWidth-g.R-24):Math.max(4,g.L-w+24)};
+const fixedPos=()=>pet.classList.contains('dock')||away;
+const setMode=m=>{GEST.forEach(c=>pet.classList.toggle(c,c===m));mode=m};
+const vy=()=>fixedPos()?py:py-scrollY;
+const side=()=>{pet.classList.toggle('left',px<innerWidth/2);pet.classList.toggle('below',vy()<190)};
+const say=(t,m,ms=5000,info)=>{if(away||!t)return;side();
+ bT.textContent=info&&info.t||'';bX.textContent=t;bK.textContent=info&&info.k||'';
+ bS.innerHTML='';(info&&info.s||[]).forEach(v=>{const c=document.createElement('span');c.textContent=v;bS.appendChild(c)});
+ pet.classList.add('talk');if(m)setMode(m);clearTimeout(hideT);
+ hideT=setTimeout(()=>{pet.classList.remove('talk');if(mode!=='build'&&mode!=='walk')setMode('')},ms)};
+const put=(x,y,dur)=>{pet.style.transitionDuration=(dur==null?1.6:dur)+'s';px=x;py=y;pet.style.setProperty('--x',x+'px');pet.style.setProperty('--y',y+'px')};
+const dockHome=()=>{pet.classList.add('dock');put(innerWidth-PW()-10,innerHeight-PH()-6,0)};
+const clampY=y=>Math.max(92,Math.min(innerHeight-PH()-6,y));
+const faceIn=()=>pet.classList.toggle('flip',px<innerWidth/2);
+const moveTo=(x,y,cb)=>{const d=Math.hypot(x-px,y-py),t=Math.min(3.2,Math.max(.6,d/260));
+ pet.classList.toggle('flip',x<px);pet.classList.toggle('fly',py-y>120);pet.classList.remove('talk');setMode('walk');put(x,y,t);clearTimeout(moveT);
+ moveT=setTimeout(()=>{pet.classList.remove('fly');setMode('');faceIn();side();cb&&cb()},t*1000+60)};
+const lane=(right,yv,cb)=>{sideR=right;moveTo(laneX(right),clampY(yv)+scrollY,cb)};
+const info=el=>{if(el.dataset.id){const p=P.find(q=>q.id===el.dataset.id);if(p)return{t:p.t+' · '+p.yr,k:p.k,s:p.st.slice(0,3)}}
+ return el.dataset.t?{t:el.dataset.t,k:el.dataset.k||'',s:el.dataset.s?el.dataset.s.split('|'):[]}:null};
+const explainEl=el=>{explained=el;const g=el.dataset.g||'point';say(el.dataset.byte,g,6500,info(el));
+ if(g==='build')setTimeout(()=>{if(mode==='build')setMode('')},6500)};
+const explainSec=id=>{const c=SECT[id];if(!c)return;explained='sec:'+id;say(c.x,c.g,5500,{t:"You're in: "+c.t,k:c.k||''});
+ if(c.g==='build')setTimeout(()=>{if(mode==='build')setMode('')},5500)};
+const secOf=el=>{const s=el&&el.closest?el.closest('section[id], .hero'):null;return s?(s.classList.contains('hero')?'top':s.id):null};
+const busy=()=>away||asleep||mode==='walk'||pet.classList.contains('talk')||(dlg&&dlg.open)||small();
+const targets=()=>[...document.querySelectorAll('[data-byte]')].filter(el=>{if(el===explained||el.closest('[hidden]'))return false;
+ const r=el.getBoundingClientRect();return r.width>40&&r.top>110&&r.top<innerHeight-120});
+const roam=()=>{if(busy()||Date.now()-lastFollow<8000)return;
+ if(Math.random()<.18){say(IDLE[Math.floor(Math.random()*IDLE.length)],['think','present','wave'][Math.floor(Math.random()*3)],4200);return}
+ const ts=targets();
+ if(ts.length&&Math.random()<.5){const el=ts[Math.floor(Math.random()*ts.length)],r=el.getBoundingClientRect();
+  lane(Math.random()<.5,r.top+Math.min(r.height,160)/2-PH()/2,()=>explainEl(el));return}
+ const right=Math.random()<.5,ys=[92,innerHeight-PH()-6,innerHeight/2-PH()/2,92+Math.random()*(innerHeight-PH()-100)];
+ lane(right,ys[Math.floor(Math.random()*ys.length)],()=>{if(Math.random()<.4)say(CORNER[Math.floor(Math.random()*CORNER.length)],['think','wave','jump','inspect'][Math.floor(Math.random()*4)],2800);
+  else{const g=['jump','think','wave'][Math.floor(Math.random()*3)];setMode(g);setTimeout(()=>{if(mode===g)setMode('')},1600)}})};
+const follow=()=>{if(!ptr||small()||away||(dlg&&dlg.open))return;
+ if(mode==='walk'||Date.now()-lastFollow<1800){clearTimeout(restT);restT=setTimeout(follow,700);return}
+ if(ptr.el&&ptr.el.closest&&ptr.el.closest('#pet'))return;
+ const el=ptr.el&&ptr.el.closest?ptr.el.closest('[data-byte]'):null,sec=secOf(ptr.el);
+ const key=el||(sec?'sec:'+sec:null);if(!key||key===explained)return;
+ if(asleep)wake();lastFollow=Date.now();
+ lane(ptr.x>innerWidth/2,ptr.y-PH()/2,()=>{if(el)explainEl(el);else explainSec(sec)})};
+const inView=()=>{const t=py-scrollY;return t>-20&&t<innerHeight-PH()+20};
+const hopIn=()=>{if(small()||away||asleep||(dlg&&dlg.open)||inView())return;clearTimeout(moveT);
+ const x=laneX(sideR),dn=py<scrollY;put(x,dn?scrollY-PH()-20:scrollY+innerHeight+20,0);void pet.offsetWidth;
+ moveTo(x,scrollY+(dn?innerHeight-PH()-10:innerHeight*.45),()=>say(['Wait for me!','Coming, coming!',"Hey, don't leave me behind."][Math.floor(Math.random()*3)],'jump',2200))};
+let scT=0;addEventListener('scroll',()=>{clearTimeout(scT);scT=setTimeout(hopIn,280)},{passive:true});
+const wake=()=>{clearTimeout(idleT);if(asleep){asleep=false;setMode('');say("Oh! I'm up. Where were we?",'jump',2400)}
+ idleT=setTimeout(()=>{if(!away&&!(dlg&&dlg.open)){asleep=true;pet.classList.remove('talk');setMode('sleep')}},30000)};
+['scroll','pointerdown','keydown'].forEach(ev=>addEventListener(ev,wake,{passive:true}));
+addEventListener('pointermove',e=>{ptr={x:e.clientX,y:e.clientY,el:e.target};clearTimeout(restT);restT=setTimeout(follow,700);
+ if(asleep||!look)return;const r=pet.getBoundingClientRect();
+ let dx=Math.max(-3,Math.min(3,(e.clientX-(r.left+r.width/2))/60)),dy=Math.max(-2.5,Math.min(2.5,(e.clientY-(r.top+r.height/2))/60));
+ if(pet.classList.contains('flip'))dx=-dx;look.style.transform=`translate(${dx}px,${dy}px)`},{passive:true});
+document.getElementById('petBtn').addEventListener('click',()=>{
+ if(away){away=false;pet.classList.remove('away');if(small())dockHome();else{pet.classList.remove('dock');put(laneX(sideR),py+scrollY,0)}say("I'm back. Did you miss me?",'present',2600);return}
+ if(asleep){wake();return}
+ if(clicks++===0){say(OVERVIEW.x,'present',8000,OVERVIEW);return}
+ say(tip%2?IDLE[(tip>>1)%IDLE.length]:TIPS[(tip>>1)%TIPS.length],'jump');tip++});
+document.getElementById('petX').addEventListener('click',()=>{away=true;clearTimeout(moveT);pet.classList.remove('talk','fly');setMode('');
+ pet.classList.add('away');put(px,innerHeight-PH()-6,0)});
+list.addEventListener('click',()=>{if(!away&&!small())setMode('build')});
+dlg.addEventListener('close',()=>{if(mode==='build')setMode('')});
+sizePet();
+if(small())dockHome();else{pet.classList.remove('dock');put(laneX(true),scrollY+innerHeight-PH()-10,0);faceIn()}
+if(small()){setTimeout(()=>say("Hi, I'm Byte, Jithu's friend. Tap me any time for a quick overview.",'wave',4200,{t:'Byte · your guide'}),1200);setTimeout(()=>{if(!away&&clicks===0){away=true;pet.classList.remove('talk');setMode('');pet.classList.add('away');put(px,innerHeight-PH()-6,0)}},6000)}
+else setTimeout(()=>say(INTRO,'wave',6500,{t:'Byte · your guide'}),1200);wake();
+setInterval(roam,7000);
+let rsT=0;addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{sizePet();if(away)return;if(small())dockHome();else{pet.classList.remove('dock');put(laneX(sideR),scrollY+clampY(py-scrollY),.4)}},200)});
+
 const cv=document.getElementById('net'),x=cv.getContext('2d');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W,H,pts=[],mouse={x:-999,y:-999};const dpr=Math.min(devicePixelRatio||1,2);
 const size=()=>{W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
- const n=Math.min(80,Math.floor(innerWidth*innerHeight/17000));
+ const n=Math.min(innerWidth<760?28:70,Math.floor(innerWidth*innerHeight/17000));
  pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25*dpr,vy:(Math.random()-.5)*.25*dpr}))};
 addEventListener('resize',size);addEventListener('pointermove',e=>{mouse.x=e.clientX*dpr;mouse.y=e.clientY*dpr});size();
 const D=140*dpr;
